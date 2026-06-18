@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Register - FlavorVault{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-8">
+    <div class="bg-white rounded-xl shadow-sm p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-800">Create Account</h1>
+            <p class="text-slate-500 mt-2">Join FlavorVault and start sharing recipes</p>
+        </div>
+
+        {% if error %}
+        <div class="mb-6 rounded-lg p-4 bg-red-100 text-red-700" role="alert">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <form action="/register" method="POST" class="space-y-5">
+            <div>
+                <label for="display_name" class="block text-sm font-medium text-slate-700 mb-1">Display Name</label>
+                <input
+                    type="text"
+                    id="display_name"
+                    name="display_name"
+                    required
+                    autocomplete="name"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors {% if errors and errors.display_name %}border-red-500{% endif %}"
+                    placeholder="Your display name"
+                />
+                {% if errors and errors.display_name %}
+                <p class="text-red-500 text-sm mt-1" role="alert">{{ errors.display_name }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="username" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                    autocomplete="username"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors {% if errors and errors.username %}border-red-500{% endif %}"
+                    placeholder="Choose a username"
+                />
+                <p class="text-slate-400 text-xs mt-1">3–20 characters, alphanumeric only</p>
+                {% if errors and errors.username %}
+                <p class="text-red-500 text-sm mt-1" role="alert">{{ errors.username }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors {% if errors and errors.email %}border-red-500{% endif %}"
+                    placeholder="you@example.com"
+                />
+                {% if errors and errors.email %}
+                <p class="text-red-500 text-sm mt-1" role="alert">{{ errors.email }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors {% if errors and errors.password %}border-red-500{% endif %}"
+                    placeholder="Create a password"
+                />
+                <p class="text-slate-400 text-xs mt-1">Minimum 6 characters</p>
+                {% if errors and errors.password %}
+                <p class="text-red-500 text-sm mt-1" role="alert">{{ errors.password }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="confirm_password" class="block text-sm font-medium text-slate-700 mb-1">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    required
+                    autocomplete="new-password"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors {% if errors and errors.confirm_password %}border-red-500{% endif %}"
+                    placeholder="Confirm your password"
+                />
+                {% if errors and errors.confirm_password %}
+                <p class="text-red-500 text-sm mt-1" role="alert">{{ errors.confirm_password }}</p>
+                {% endif %}
+            </div>
+
+            <button
+                type="submit"
+                class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg w-full py-3 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+            >
+                Create Account
+            </button>
+        </form>
+
+        <p class="text-center text-slate-500 text-sm mt-6">
+            Already have an account?
+            <a href="/login" class="text-orange-500 hover:text-orange-600 font-medium transition-colors">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
